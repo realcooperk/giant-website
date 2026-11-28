@@ -52,7 +52,7 @@
     title: "Giant Official",
     guild_name: "Giant Support Community",
     description: "The official community for Giant bot support, updates, and announcements.",
-    invite_code: "ZEXC7MfEV8",
+    invite_code: "HEfkk2KR6X",
     guild_id: "",
     guild_icon_hash: "",
     guild_banner_hash: "",
