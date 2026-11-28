@@ -26,9 +26,10 @@
         <span>giant<span class="brand-period">.</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#server-directory">Servers</a>
-        <a href="#about">About</a>
+        <a href="/#features">Features</a>
+        <a class="nav-servers" href="/servers/">Servers</a>
+        <a class="nav-team" href="/team/">Team</a>
+        <a href="/#about">About</a>
         <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">Support</a>
       </nav>
       <div class="header-actions">
@@ -160,58 +161,6 @@
         </div>
       </section>
 
-      <section class="directory-section section-wrap" id="server-directory">
-        <div class="directory-heading">
-          <div>
-            <div class="eyebrow">FIND YOUR PEOPLE</div>
-            <h2>Discover a <span>community.</span></h2>
-          </div>
-          <p>Browse Discord communities or share yours with everyone.</p>
-        </div>
-
-        <div class="directory-layout">
-          <div class="directory-browser">
-            <label class="directory-search">
-              <span class="sr-only">Search communities</span>
-              <input id="server-search" type="search" placeholder="Search communities..." autocomplete="off" />
-              <span id="server-result-count" class="directory-result-count" aria-live="polite"></span>
-            </label>
-            <p id="directory-status" class="directory-status" role="status" aria-live="polite">
-              Loading communities...
-            </p>
-            <div id="server-results" class="server-results" aria-live="polite"></div>
-          </div>
-
-          <form id="server-submit-form" class="server-submit-form">
-            <div class="form-heading">
-              <span class="feature-tag">GROW YOUR COMMUNITY</span>
-              <h3>List your server</h3>
-              <p>Share a title, description, and invite link. Listings appear after review.</p>
-            </div>
-            <label>
-              Listing title
-              <input name="title" type="text" minlength="3" maxlength="80" required placeholder="Your community name" />
-            </label>
-            <label>
-              Description
-              <textarea name="description" rows="4" minlength="20" maxlength="1000" required placeholder="What can people find in your server?"></textarea>
-            </label>
-            <label>
-              Discord invite link
-              <input name="invite" type="url" required placeholder="https://discord.gg/your-invite" />
-            </label>
-            <button class="button button-outline preview-invite-button" id="preview-server" type="button">
-              Preview server
-            </button>
-            <div id="invite-preview" class="invite-preview" hidden></div>
-            <button class="button button-primary submit-listing-button" type="submit">Submit for review</button>
-            <p id="form-status" class="form-status" role="status" aria-live="polite">
-              Listings are reviewed before they appear in search.
-            </p>
-          </form>
-        </div>
-      </section>
-
       <section class="cta-section">
         <div class="cta-glow" aria-hidden="true"></div>
         <img src="giant-logo.png" alt="" />
@@ -236,6 +185,8 @@
       </a>
       <span>Big help for your little corner of Discord.</span>
       <nav class="footer-links" aria-label="Legal and support links">
+        <a href="/servers/">Servers</a>
+        <a href="/team/">Team</a>
         <a href="/tos/">Terms of Use</a>
         <a href="/privacy/">Privacy Policy</a>
         <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">

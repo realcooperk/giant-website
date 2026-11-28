@@ -145,7 +145,7 @@
     const image = document.createElement("img");
     image.className = "listing-server-icon";
     image.alt = "";
-    image.src = assetUrl(guildId, iconHash, "icons") || "giant-logo.png";
+    image.src = assetUrl(guildId, iconHash, "icons") || "/giant-logo.png";
     image.addEventListener(
       "error",
       () => {
@@ -338,7 +338,7 @@
       const icon = document.createElement("img");
       icon.alt = "";
       icon.src =
-        assetUrl(invitePreview.guildId, invitePreview.iconHash, "icons") || "giant-logo.png";
+        assetUrl(invitePreview.guildId, invitePreview.iconHash, "icons") || "/giant-logo.png";
 
       const details = document.createElement("span");
       const name = document.createElement("strong");

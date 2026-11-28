@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Meet the people behind Giant." />
+    <meta name="theme-color" content="#090a12" />
+    <title>Our Team — Giant</title>
+    <link rel="icon" type="image/png" href="/giant-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a class="nav-servers" href="/servers/">Servers</a>
+        <a class="nav-team" href="/team/" aria-current="page">Team</a>
+        <a href="/#about">About</a>
+        <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a
+          class="button button-small button-outline header-login"
+          href="https://discord.com/oauth2/authorize?client_id=1385271103030689863&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fgiant-bot.xyz&amp;scope=identify+guilds"
+        >
+          Log in with Discord
+        </a>
+        <a
+          class="button button-small button-outline header-cta"
+          href="https://discord.com/oauth2/authorize?client_id=1385271103030689863&amp;permissions=8&amp;integration_type=0&amp;scope=bot"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Discord
+        </a>
+      </div>
+    </header>
+
+    <main class="team-page">
+      <section class="team-heading">
+        <div class="eyebrow">THE PEOPLE BEHIND GIANT</div>
+        <h1>Meet the <span>team.</span></h1>
+        <p>The people building a better home for your Discord community.</p>
+      </section>
+      <section class="team-grid" aria-label="Giant team members">
+        <article class="team-card">
+          <img class="team-avatar" src="/team/owner.jpeg" alt="Giant's owner" />
+          <div class="team-card-copy">
+            <h2>Virtux</h2>
+            <p class="team-role">Founder &amp; Owner</p>
+            <p class="team-description">My inspiration to start this project began with my Raspberry Pi because I have been making games and bots for years and never have ever dreamed of getting this far.</p>
+          </div>
+        </article>
+        <article class="team-card">
+          <img class="team-avatar" src="/team/titanium.webp" alt="titanuimgaming" />
+          <div class="team-card-copy">
+            <h2>titanuimgaming</h2>
+            <p class="team-role">Community Manager</p>
+            <p class="team-description">Helping the community stay well managed and making sure members feel welcome.</p>
+          </div>
+        </article>
+      </section>
+      <section class="team-group" aria-labelledby="support-team-heading">
+        <div class="team-group-heading">
+          <div class="eyebrow">HERE TO HELP</div>
+          <h2 id="support-team-heading">Support <span>team.</span></h2>
+          <p>Friendly people ready to help the Giant community.</p>
+        </div>
+        <div class="team-grid" aria-label="Giant support team members">
+          <article class="team-card">
+            <img class="team-avatar" src="/team/realgooboo.webp" alt="realgooboo" />
+            <div class="team-card-copy">
+              <h3>realgooboo</h3>
+              <p class="team-role">Lead Support Team Member</p>
+              <p class="team-description">I met the owner and was offered a position here so I guess I'm here.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <span>Big help for your little corner of Discord.</span>
+      <nav class="footer-links" aria-label="Legal and support links">
+        <a href="/servers/">Servers</a>
+        <a href="/tos/">Terms of Use</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </footer>
+    <script src="/script.js"></script>
+  </body>
+</html>

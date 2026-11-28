@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover Discord communities in the Giant server directory." />
+    <meta name="theme-color" content="#090a12" />
+    <title>Server Directory — Giant</title>
+    <link rel="icon" type="image/png" href="/giant-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#features">Features</a>
+        <a class="nav-servers" href="/servers/" aria-current="page">Servers</a>
+        <a class="nav-team" href="/team/">Team</a>
+        <a href="/#about">About</a>
+        <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+      <div class="header-actions">
+        <a
+          class="button button-small button-outline header-login"
+          href="https://discord.com/oauth2/authorize?client_id=1385271103030689863&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fgiant-bot.xyz&amp;scope=identify+guilds"
+        >
+          Log in with Discord
+        </a>
+        <a
+          class="button button-small button-outline header-cta"
+          href="https://discord.com/oauth2/authorize?client_id=1385271103030689863&amp;permissions=8&amp;integration_type=0&amp;scope=bot"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Discord
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="directory-section section-wrap">
+        <div class="directory-heading">
+          <div>
+            <div class="eyebrow">FIND YOUR PEOPLE</div>
+            <h1 class="directory-title">Discover a <span>community.</span></h1>
+          </div>
+          <p>Browse Discord communities or share yours with everyone.</p>
+        </div>
+
+        <div class="directory-layout">
+          <div class="directory-browser">
+            <label class="directory-search">
+              <span class="sr-only">Search communities</span>
+              <input id="server-search" type="search" placeholder="Search communities..." autocomplete="off" />
+              <span id="server-result-count" class="directory-result-count" aria-live="polite"></span>
+            </label>
+            <p id="directory-status" class="directory-status" role="status" aria-live="polite">
+              Loading communities...
+            </p>
+            <div id="server-results" class="server-results" aria-live="polite"></div>
+          </div>
+
+          <form id="server-submit-form" class="server-submit-form">
+            <div class="form-heading">
+              <span class="feature-tag">GROW YOUR COMMUNITY</span>
+              <h2>List your server</h2>
+              <p>Share a title, description, and invite link. Listings appear after review.</p>
+            </div>
+            <label>
+              Listing title
+              <input name="title" type="text" minlength="3" maxlength="80" required placeholder="Your community name" />
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" minlength="20" maxlength="1000" required placeholder="What can people find in your server?"></textarea>
+            </label>
+            <label>
+              Discord invite link
+              <input name="invite" type="url" required placeholder="https://discord.gg/your-invite" />
+            </label>
+            <button class="button button-outline preview-invite-button" id="preview-server" type="button">
+              Preview server
+            </button>
+            <div id="invite-preview" class="invite-preview" hidden></div>
+            <button class="button button-primary submit-listing-button" type="submit">Submit for review</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite">
+              Listings are reviewed before they appear in search.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <span>Big help for your little corner of Discord.</span>
+      <nav class="footer-links" aria-label="Legal and support links">
+        <a href="/team/">Team</a>
+        <a href="/tos/">Terms of Use</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="https://discord.gg/ZEXC7MfEV8" target="_blank" rel="noopener noreferrer">Support</a>
+      </nav>
+    </footer>
+    <script src="/script.js"></script>
+    <script src="/directory-config.js"></script>
+    <script src="/server-directory.js"></script>
+  </body>
+</html>

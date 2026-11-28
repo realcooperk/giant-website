@@ -86,10 +86,12 @@ if (authorizationResponse.has("code") || authorizationResponse.has("error")) {
   window.location.replace(`/dashboard/?${dashboardParams.toString()}`);
 }
 
-document.getElementById("server-count").textContent =
-  `${numberFormatter.format(giantStats.servers)}+`;
-document.getElementById("user-count").textContent =
-  `${numberFormatter.format(giantStats.users)}+`;
+const serverCount = document.getElementById("server-count");
+const userCount = document.getElementById("user-count");
+if (serverCount && userCount) {
+  serverCount.textContent = `${numberFormatter.format(giantStats.servers)}+`;
+  userCount.textContent = `${numberFormatter.format(giantStats.users)}+`;
+}
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const scrollProgress = document.querySelector(".scroll-progress span");
