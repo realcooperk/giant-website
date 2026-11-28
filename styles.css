@@ -1294,9 +1294,31 @@ h2 span {
   padding: 0 20px 24px;
 }
 
+.team-name-row {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
 .team-card h2 {
-  margin: 0 0 5px;
+  margin: 0;
   font-size: 20px;
+}
+
+.team-email {
+  gap: 6px;
+  min-height: 31px;
+  padding-inline: 10px;
+  font-size: 10px;
+}
+
+.team-email::before {
+  content: "\2709\FE0E";
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
 }
 
 .team-role {
@@ -1342,6 +1364,10 @@ h2 span {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
+}
+
+.team-group-heading .team-email {
+  margin-top: 15px;
 }
 
 .team-card h3 {
