@@ -1,7 +1,7 @@
 // Update these two values to match your bot's current reach.
 const giantStats = {
   servers: 10,
-  users: 250,
+  users: 200,
 };
 
 const numberFormatter = new Intl.NumberFormat("en-US");
