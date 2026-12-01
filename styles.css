@@ -58,7 +58,7 @@ a {
 
 .site-header,
 .site-footer {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1600px, calc(100% - 64px));
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -217,7 +217,7 @@ a {
 
 .hero {
   position: relative;
-  width: min(1120px, calc(100% - 64px));
+  width: min(1600px, calc(100% - 64px));
   min-height: 500px;
   margin-inline: auto;
   display: grid;
@@ -548,7 +548,7 @@ h2 span {
 }
 
 .stats-bar {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1600px, calc(100% - 64px));
   min-height: 100px;
   margin: 2px auto 0;
   display: flex;
@@ -594,7 +594,7 @@ h2 span {
 }
 
 .section-wrap {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1600px, calc(100% - 64px));
   margin-inline: auto;
 }
 
@@ -1214,7 +1214,7 @@ h2 span {
 }
 
 .document-main {
-  width: min(820px, calc(100% - 48px));
+  width: min(1440px, calc(100% - 64px));
   min-height: calc(100vh - 174px);
   margin: 0 auto;
   padding: 88px 0;
@@ -1233,7 +1233,7 @@ h2 span {
 }
 
 .team-page {
-  width: min(940px, calc(100% - 64px));
+  width: min(1440px, calc(100% - 64px));
   min-height: calc(100vh - 174px);
   margin: 0 auto;
   padding: 92px 0 110px;
@@ -1263,7 +1263,7 @@ h2 span {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 280px));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   justify-content: center;
   gap: 20px;
 }
@@ -1329,7 +1329,7 @@ h2 span {
 }
 
 .team-description {
-  max-width: 260px;
+  max-width: 440px;
   margin: 0 auto;
   color: var(--muted);
   font-size: 12px;
@@ -1382,7 +1382,7 @@ h2 span {
 }
 
 .not-found-main {
-  width: min(1120px, calc(100% - 64px));
+  width: min(1600px, calc(100% - 64px));
   flex: 1;
   margin: 0 auto;
   display: grid;
@@ -1436,7 +1436,7 @@ h2 span {
 }
 
 .polytrack-header {
-  width: min(1440px, calc(100% - 40px));
+  width: min(1600px, calc(100% - 64px));
   min-height: 64px;
   margin: 0 auto;
   display: grid;
@@ -1635,7 +1635,150 @@ h2 span {
 }
 
 .dashboard-main {
-  width: min(940px, calc(100% - 48px));
+  width: min(1440px, calc(100% - 64px));
+}
+
+.status-overview,
+.changelog-entry {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(109, 94, 203, 0.12), transparent 48%),
+    var(--surface);
+}
+
+.changelog-main {
+  width: min(1600px, calc(100% - 48px));
+}
+
+.status-overview {
+  padding: 24px;
+}
+
+.status-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-summary h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.status-summary p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-indicator {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border-radius: 50%;
+  background: #aaa5fa;
+  box-shadow: 0 0 16px rgba(170, 165, 250, 0.4);
+}
+
+.status-indicator[data-state="operational"] {
+  background: #5ddbb0;
+  box-shadow: 0 0 16px rgba(93, 219, 176, 0.45);
+}
+
+.status-indicator[data-state="degraded"] {
+  background: #ffbf69;
+  box-shadow: 0 0 16px rgba(255, 191, 105, 0.4);
+}
+
+.status-indicator[data-state="unavailable"] {
+  background: #ff8295;
+  box-shadow: 0 0 16px rgba(255, 130, 149, 0.4);
+}
+
+.status-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.status-metric {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.status-metric span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.status-metric strong {
+  display: block;
+  margin-top: 7px;
+  color: var(--text);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.status-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.status-actions p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-actions .button {
+  margin: 0;
+}
+
+.changelog-entry {
+  margin-top: 24px;
+  padding: 24px;
+}
+
+.changelog-entry time {
+  color: #aaa5fa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.changelog-entry h2 {
+  margin-top: 10px;
+}
+
+.changelog-entry ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.changelog-entry li {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.changelog-entry li + li {
+  margin-top: 0;
 }
 
 .dashboard-panel > h1 span {

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090a12" />
+    <meta name="description" content="Live Giant bot connection status and uptime." />
+    <title>Service Status — Giant</title>
+    <link rel="icon" type="image/png" href="/giant-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <a class="button button-small button-outline" href="/changelog/">Changelog</a>
+    </header>
+    <main class="document-main status-main">
+      <div class="document-kicker">LIVE SERVICE STATUS</div>
+      <h1>Giant status<span>.</span></h1>
+      <p class="document-intro">
+        Check the bot’s current Discord connection, process uptime, latency, and server count.
+      </p>
+
+      <section class="status-overview" aria-label="Live Giant bot status">
+        <div class="status-summary">
+          <span id="status-indicator" class="status-indicator" data-state="checking" aria-hidden="true"></span>
+          <div>
+            <h2 id="service-status" role="status" aria-live="polite">Checking status…</h2>
+            <p id="status-detail">Connecting to Giant’s live status service.</p>
+          </div>
+        </div>
+        <div class="status-metrics">
+          <article class="status-metric">
+            <span>Discord connection</span>
+            <strong id="bot-connection">Checking</strong>
+          </article>
+          <article class="status-metric">
+            <span>Process uptime</span>
+            <strong id="bot-uptime">—</strong>
+          </article>
+          <article class="status-metric">
+            <span>Discord latency</span>
+            <strong id="bot-latency">—</strong>
+          </article>
+          <article class="status-metric">
+            <span>Connected servers</span>
+            <strong id="server-count">—</strong>
+          </article>
+        </div>
+        <div class="status-actions">
+          <p id="last-checked">Waiting for the first check.</p>
+          <button id="status-refresh" class="button button-small button-outline" type="button">
+            Refresh status
+          </button>
+        </div>
+      </section>
+      <p>
+        Uptime is for the current bot process and resets when Giant restarts. The page checks for
+        updates every minute.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="Giant home">
+        <img src="/giant-logo.png" alt="" />
+        <span>giant<span class="brand-period">.</span></span>
+      </a>
+      <nav class="footer-links" aria-label="Giant links">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/tos/">Terms of Use</a>
+        <a href="/privacy/">Privacy Policy</a>
+      </nav>
+    </footer>
+    <script src="/directory-config.js"></script>
+    <script src="/status/status.js"></script>
+  </body>
+</html>

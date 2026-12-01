@@ -295,7 +295,8 @@
     const title = document.createElement("h3");
     title.textContent = "Security";
     const subtitle = document.createElement("p");
-    subtitle.textContent = "Detection rules and escalations for this server.";
+    subtitle.textContent =
+      "Automatically detect spam, invite links, mention floods, repeated messages, and join raids. Tune thresholds and review cases here.";
     headingCopy.append(title, subtitle);
     heading.append(headingCopy, makeToggle("Protection enabled", "enabled", settings.enabled));
 
