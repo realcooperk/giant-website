@@ -8,6 +8,7 @@
   const serverCount = document.getElementById("server-count");
   const lastChecked = document.getElementById("last-checked");
   const refreshButton = document.getElementById("status-refresh");
+  const statusCacheKey = "giant-status-last-success";
 
   if (
     !indicator ||
@@ -62,6 +63,39 @@
     serverCount.textContent = "—";
   };
 
+  const formatCheckedTime = (timestamp) => new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  }).format(new Date(timestamp));
+
+  const loadCachedStatus = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(statusCacheKey) ?? "null");
+      if (!cached || typeof cached.checkedAt !== "number") return;
+      indicator.dataset.state = cached.status === "operational" ? "operational" : "degraded";
+      statusHeading.textContent =
+        cached.status === "operational" ? "All systems operational" : "Bot reconnecting";
+      statusDetail.textContent = cached.botConnected
+        ? `Giant is connected to Discord${cached.version ? ` · Version ${cached.version}` : ""}.`
+        : "Giant is not currently connected to Discord.";
+      connection.textContent = cached.botConnected ? "Connected" : "Reconnecting";
+      uptime.textContent = formatUptime(cached.uptimeSeconds);
+      latency.textContent =
+        Number.isSafeInteger(cached.latencyMs) && cached.latencyMs >= 0
+          ? `${cached.latencyMs} ms`
+          : "—";
+      serverCount.textContent =
+        Number.isSafeInteger(cached.servers) && cached.servers >= 0
+          ? new Intl.NumberFormat().format(cached.servers)
+          : "—";
+      lastChecked.textContent = `Last successful check: ${formatCheckedTime(cached.checkedAt)}.`;
+    } catch {
+      localStorage.removeItem(statusCacheKey);
+    }
+  };
+
   const refreshStatus = async () => {
     refreshButton.disabled = true;
     if (!healthUrl) {
@@ -103,8 +137,16 @@
       const operational = result.status === "operational";
       indicator.dataset.state = operational ? "operational" : "degraded";
       statusHeading.textContent = operational ? "All systems operational" : "Bot reconnecting";
+      const latencyLabel =
+        Number.isSafeInteger(result.latencyMs) && result.latencyMs >= 0
+          ? result.latencyMs < 150
+            ? "Low latency"
+            : result.latencyMs < 400
+              ? "Moderate latency"
+              : "High latency"
+          : null;
       statusDetail.textContent = operational
-        ? `Giant is connected to Discord${result.version ? ` · Version ${result.version}` : ""}.`
+        ? `Giant is connected to Discord${latencyLabel ? ` · ${latencyLabel}` : ""}${result.version ? ` · Version ${result.version}` : ""}.`
         : "The status service is responding, but Giant is not currently connected to Discord.";
       connection.textContent = result.botConnected ? "Connected" : "Reconnecting";
       uptime.textContent = formatUptime(result.uptimeSeconds);
@@ -116,10 +158,17 @@
         Number.isSafeInteger(result.servers) && result.servers >= 0
           ? new Intl.NumberFormat().format(result.servers)
           : "—";
-      lastChecked.textContent = `Last checked at ${new Intl.DateTimeFormat(undefined, {
-        hour: "numeric",
-        minute: "2-digit",
-      }).format(new Date())}.`;
+      const checkedAt = Date.now();
+      localStorage.setItem(statusCacheKey, JSON.stringify({
+        checkedAt,
+        status: result.status,
+        botConnected: result.botConnected,
+        uptimeSeconds: result.uptimeSeconds,
+        latencyMs: result.latencyMs,
+        servers: result.servers,
+        version: result.version,
+      }));
+      lastChecked.textContent = `Last checked at ${formatCheckedTime(checkedAt)}.`;
     } catch (error) {
       console.error("Could not load Giant's live status:", error);
       setUnavailable(
@@ -137,6 +186,7 @@
   };
 
   refreshButton.addEventListener("click", refreshStatus);
+  loadCachedStatus();
   refreshStatus();
   window.setInterval(refreshStatus, 60_000);
 })();

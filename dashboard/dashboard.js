@@ -155,6 +155,32 @@
     return wrapper;
   };
 
+  const makeChannelSelect = (label, name, channels, selectedId = "", required = false) => {
+    const field = document.createElement("label");
+    field.className = "dashboard-message-field";
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    const select = document.createElement("select");
+    select.name = name;
+    select.required = required;
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = channels.length ? "Choose a text channel" : "No text channels available";
+    select.append(placeholder);
+
+    channels.forEach((channel) => {
+      const option = document.createElement("option");
+      option.value = channel.id;
+      option.textContent = `#${channel.name}${channel.canSend ? "" : " (cannot send)"}`;
+      option.disabled = !channel.canSend;
+      select.append(option);
+    });
+    select.value = selectedId;
+    field.append(caption, select);
+    return { field, select };
+  };
+
   const makeNumberField = (label, name, value, min, max, unit = "") => {
     const field = document.createElement("label");
     field.className = "dashboard-security-field";
@@ -189,16 +215,10 @@
     form.className = "dashboard-security-form";
     const enabledToggle = makeToggle("Enabled", `${feature}Enabled`, false);
     const enabledInput = enabledToggle.querySelector("input");
-    const channelLabel = document.createElement("label");
-    channelLabel.className = "dashboard-message-field";
-    const channelCaption = document.createElement("span");
-    channelCaption.textContent = "Text channel ID";
-    const channelInput = document.createElement("input");
-    channelInput.type = "text";
-    channelInput.inputMode = "numeric";
-    channelInput.pattern = "[0-9]{5,25}";
-    channelInput.placeholder = "Right-click channel > Copy Channel ID";
-    channelLabel.append(channelCaption, channelInput);
+    let channels = [];
+    const channelControl = makeChannelSelect("Text channel", `${feature}Channel`, channels);
+    const channelLabel = channelControl.field;
+    const channelInput = channelControl.select;
     enabledInput.addEventListener("change", () => {
       channelInput.required = enabledInput.checked;
     });
@@ -218,6 +238,23 @@
       "Placeholders: {user}, {mention}, {server}, {member_count}";
     messageLabel.append(messageCaption, messageInput, placeholderHelp);
 
+    const preview = document.createElement("div");
+    preview.className = "dashboard-message-preview";
+    const previewLabel = document.createElement("strong");
+    previewLabel.textContent = "Preview";
+    const previewText = document.createElement("p");
+    preview.append(previewLabel, previewText);
+
+    const formatPreview = () => {
+      previewText.textContent =
+        messageInput.value
+          .replaceAll("{user}", "Example Member")
+          .replaceAll("{mention}", "@Example Member")
+          .replaceAll("{server}", guild.name)
+          .replaceAll("{member_count}", "128") || "Enter a message to preview it.";
+    };
+    messageInput.addEventListener("input", formatPreview);
+
     const status = document.createElement("p");
     status.className = "dashboard-security-message";
     status.setAttribute("role", "status");
@@ -225,8 +262,67 @@
     saveButton.type = "submit";
     saveButton.className = "button button-outline dashboard-security-case-action";
     saveButton.textContent = `Save ${feature} settings`;
+    const templateRow = document.createElement("div");
+    templateRow.className = "dashboard-message-template-row";
+    const templates =
+      feature === "welcome"
+        ? [
+            ["Friendly welcome", "Welcome {mention} to **{server}**! We're glad you're here."],
+            ["Rules reminder", "Welcome {mention}! Please read the rules and enjoy **{server}**."],
+          ]
+        : [
+            ["Simple goodbye", "{user} has left **{server}**."],
+            ["Farewell", "Farewell, {user}. Thanks for being part of **{server}**!"],
+          ];
+    templates.forEach(([label, message]) => {
+      const templateButton = document.createElement("button");
+      templateButton.type = "button";
+      templateButton.className = "button button-outline dashboard-message-template";
+      templateButton.textContent = label;
+      templateButton.addEventListener("click", () => {
+        messageInput.value = message;
+        formatPreview();
+      });
+      templateRow.append(templateButton);
+    });
+    const testButton = document.createElement("button");
+    testButton.type = "button";
+    testButton.className = "button button-outline dashboard-security-case-action";
+    testButton.textContent = "Send test";
+    testButton.addEventListener("click", async () => {
+      if (!channelInput.value) {
+        status.textContent = "Choose a text channel before sending a test.";
+        status.classList.add("is-error");
+        return;
+      }
+      testButton.disabled = true;
+      status.classList.remove("is-error");
+      status.textContent = "Sending test message...";
+      try {
+        await requestBotApi({
+          guildId: guild.id,
+          action: "message_test",
+          feature,
+          settings: {
+            enabled: enabledInput.checked,
+            channelId: channelInput.value.trim(),
+            message: messageInput.value,
+          },
+        });
+        status.textContent = "Test message sent.";
+      } catch (error) {
+        status.textContent =
+          error instanceof Error ? error.message : "Could not send the test message.";
+        status.classList.add("is-error");
+      } finally {
+        testButton.disabled = false;
+      }
+    });
+    const actions = document.createElement("div");
+    actions.className = "dashboard-message-actions";
+    actions.append(saveButton, testButton);
 
-    form.append(enabledToggle, channelLabel, messageLabel, status, saveButton);
+    form.append(enabledToggle, channelLabel, messageLabel, templateRow, preview, status, actions);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
@@ -244,7 +340,7 @@
             message: messageInput.value,
           },
         });
-        setSettings(result.settings);
+        setSettings(result.settings, Array.isArray(result.channels) ? result.channels : []);
         status.textContent = `${title} saved to Giant.`;
       } catch (error) {
         console.error(`Could not save ${feature} settings:`, error);
@@ -256,11 +352,26 @@
       }
     });
 
-    const setSettings = (settings) => {
+    const setSettings = (settings, availableChannels = []) => {
+      if (availableChannels.length) channels = availableChannels;
+      channelInput.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent =
+        channels.length ? "Choose a text channel" : "No text channels available";
+      channelInput.append(placeholder);
+      channels.forEach((channel) => {
+        const option = document.createElement("option");
+        option.value = channel.id;
+        option.textContent = `#${channel.name}${channel.canSend ? "" : " (cannot send)"}`;
+        option.disabled = !channel.canSend;
+        channelInput.append(option);
+      });
       enabledInput.checked = settings.enabled;
       channelInput.value = settings.channelId;
       channelInput.required = settings.enabled;
       messageInput.value = settings.message;
+      formatPreview();
       status.textContent = settings.enabled
         ? `${title} are enabled.`
         : `${title} are disabled.`;
@@ -276,6 +387,7 @@
       ...defaultSecuritySettings,
       rules: { ...defaultSecuritySettings.rules },
     };
+    let channelOptions = [];
     const panel = document.createElement("div");
     panel.className = "dashboard-security-settings";
     const welcomeSettings = makeMessageSettingsFeature(
@@ -300,6 +412,10 @@
     headingCopy.append(title, subtitle);
     heading.append(headingCopy, makeToggle("Protection enabled", "enabled", settings.enabled));
 
+    const protectionSummary = document.createElement("div");
+    protectionSummary.className = "dashboard-protection-summary";
+    protectionSummary.setAttribute("aria-label", "Protection settings summary");
+
     const form = document.createElement("form");
     form.className = "dashboard-security-form";
 
@@ -307,11 +423,12 @@
     logField.className = "dashboard-security-field dashboard-security-log-field";
     const logCaption = document.createElement("span");
     logCaption.textContent = "Security log channel";
-    const logInput = document.createElement("input");
-    logInput.type = "text";
+    const logInput = document.createElement("select");
     logInput.name = "logChannel";
-    logInput.placeholder = "Channel ID or leave blank";
-    logInput.value = settings.logChannel;
+    const logPlaceholder = document.createElement("option");
+    logPlaceholder.value = "";
+    logPlaceholder.textContent = "No log channel";
+    logInput.append(logPlaceholder);
     logField.append(logCaption, logInput);
 
     const rulesTitle = document.createElement("h4");
@@ -419,7 +536,7 @@
           action: "save",
           security: nextSettings,
         });
-        setSettings(result.settings);
+        setSettings(result.settings, channelOptions);
         settingsLoaded = true;
         formMessage.textContent = "Security settings saved to Giant.";
       } catch (error) {
@@ -542,6 +659,7 @@
     cases.append(casesTitle, casesFilter, caseActions, caseMessage, caseList);
     panel.append(
       heading,
+      protectionSummary,
       form,
       cases,
       welcomeSettings.element,
@@ -549,8 +667,21 @@
     );
 
     let settingsLoaded = false;
-    const setSettings = (serverSettings) => {
+    const setSettings = (serverSettings, availableChannels = []) => {
+      if (availableChannels.length) channelOptions = availableChannels;
       enabledToggle.checked = serverSettings.enabled;
+      logInput.replaceChildren();
+      const noChannel = document.createElement("option");
+      noChannel.value = "";
+      noChannel.textContent = "No log channel";
+      logInput.append(noChannel);
+      availableChannels.forEach((channel) => {
+        const option = document.createElement("option");
+        option.value = channel.id;
+        option.textContent = `#${channel.name}${channel.canSend ? "" : " (cannot send)"}`;
+        option.disabled = !channel.canSend;
+        logInput.append(option);
+      });
       logInput.value = serverSettings.logChannel;
       form.elements.namedItem("ruleSpam").checked = serverSettings.rules.spam;
       form.elements.namedItem("ruleInvites").checked = serverSettings.rules.invites;
@@ -569,6 +700,31 @@
       ]) {
         form.elements.namedItem(name).value = String(serverSettings[name]);
       }
+      const activeRules = Object.entries(serverSettings.rules)
+        .filter(([, enabled]) => enabled)
+        .map(([rule]) => ({
+          spam: "Spam",
+          invites: "Invites",
+          mentions: "Mentions",
+          repeats: "Repeats",
+          raids: "Raids",
+        }[rule]))
+        .filter(Boolean);
+      protectionSummary.replaceChildren();
+      const summaryItems = [
+        ["Protection", serverSettings.enabled ? "Enabled" : "Disabled"],
+        ["Active rules", activeRules.join(", ") || "None"],
+        ["Escalation", `Warn ${serverSettings.warnAt} · Timeout ${serverSettings.timeoutAt} · Ban ${serverSettings.banAt}`],
+      ];
+      summaryItems.forEach(([label, value]) => {
+        const item = document.createElement("div");
+        const itemLabel = document.createElement("span");
+        itemLabel.textContent = label;
+        const itemValue = document.createElement("strong");
+        itemValue.textContent = value;
+        item.append(itemLabel, itemValue);
+        protectionSummary.append(item);
+      });
     };
     const loadSettings = async () => {
       if (settingsLoaded) return;
@@ -582,8 +738,14 @@
         if (!result.messages?.welcome || !result.messages?.goodbye) {
           throw new Error("The Giant API returned incomplete welcome/goodbye settings.");
         }
-        welcomeSettings.setSettings(result.messages.welcome);
-        goodbyeSettings.setSettings(result.messages.goodbye);
+        welcomeSettings.setSettings(
+          result.messages.welcome,
+          Array.isArray(result.channels) ? result.channels : [],
+        );
+        goodbyeSettings.setSettings(
+          result.messages.goodbye,
+          Array.isArray(result.channels) ? result.channels : [],
+        );
         settingsLoaded = true;
         formMessage.textContent = "Settings loaded from Giant.";
         formMessage.classList.remove("is-error");
