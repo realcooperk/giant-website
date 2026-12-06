@@ -127,10 +127,13 @@
       invites: true,
       mentions: true,
       repeats: true,
+      caps: true,
       raids: true,
     },
     spamCount: 5,
     spamWindow: 8,
+    capsMinLetters: 12,
+    capsUppercasePercent: 80,
     raidJoins: 8,
     raidWindow: 10,
     raidDuration: 5,
@@ -408,7 +411,7 @@
     title.textContent = "Security";
     const subtitle = document.createElement("p");
     subtitle.textContent =
-      "Automatically detect spam, invite links, mention floods, repeated messages, and join raids. Tune thresholds and review cases here.";
+      "Configure spam, invite links, mention floods, repeated messages, excessive caps, and join-raid detection. Caps thresholds and all protection settings are shown here.";
     headingCopy.append(title, subtitle);
     heading.append(headingCopy, makeToggle("Protection enabled", "enabled", settings.enabled));
 
@@ -440,6 +443,7 @@
       makeToggle("Invite links", "ruleInvites", settings.rules.invites),
       makeToggle("Mention spam", "ruleMentions", settings.rules.mentions),
       makeToggle("Repeated messages", "ruleRepeats", settings.rules.repeats),
+      makeToggle("Excessive caps", "ruleCaps", settings.rules.caps),
       makeToggle("Raid joins", "ruleRaids", settings.rules.raids),
     );
 
@@ -450,6 +454,22 @@
     spamGrid.append(
       makeNumberField("Messages", "spamCount", settings.spamCount, 3, 20),
       makeNumberField("Window", "spamWindow", settings.spamWindow, 3, 60, "seconds"),
+    );
+
+    const capsTitle = document.createElement("h4");
+    capsTitle.textContent = "Excessive caps";
+    const capsGrid = document.createElement("div");
+    capsGrid.className = "dashboard-security-number-grid";
+    capsGrid.append(
+      makeNumberField("Minimum letters", "capsMinLetters", settings.capsMinLetters, 5, 100),
+      makeNumberField(
+        "Uppercase threshold",
+        "capsUppercasePercent",
+        settings.capsUppercasePercent,
+        50,
+        100,
+        "%",
+      ),
     );
 
     const raidTitle = document.createElement("h4");
@@ -487,6 +507,8 @@
       ruleGrid,
       thresholdsTitle,
       spamGrid,
+      capsTitle,
+      capsGrid,
       raidTitle,
       raidGrid,
       strikeTitle,
@@ -509,10 +531,13 @@
           invites: form.elements.namedItem("ruleInvites").checked,
           mentions: form.elements.namedItem("ruleMentions").checked,
           repeats: form.elements.namedItem("ruleRepeats").checked,
+          caps: form.elements.namedItem("ruleCaps").checked,
           raids: form.elements.namedItem("ruleRaids").checked,
         },
         spamCount: Number(data.get("spamCount")),
         spamWindow: Number(data.get("spamWindow")),
+        capsMinLetters: Number(data.get("capsMinLetters")),
+        capsUppercasePercent: Number(data.get("capsUppercasePercent")),
         raidJoins: Number(data.get("raidJoins")),
         raidWindow: Number(data.get("raidWindow")),
         raidDuration: Number(data.get("raidDuration")),
@@ -687,10 +712,13 @@
       form.elements.namedItem("ruleInvites").checked = serverSettings.rules.invites;
       form.elements.namedItem("ruleMentions").checked = serverSettings.rules.mentions;
       form.elements.namedItem("ruleRepeats").checked = serverSettings.rules.repeats;
+      form.elements.namedItem("ruleCaps").checked = serverSettings.rules.caps;
       form.elements.namedItem("ruleRaids").checked = serverSettings.rules.raids;
       for (const name of [
         "spamCount",
         "spamWindow",
+        "capsMinLetters",
+        "capsUppercasePercent",
         "raidJoins",
         "raidWindow",
         "raidDuration",
@@ -707,6 +735,7 @@
           invites: "Invites",
           mentions: "Mentions",
           repeats: "Repeats",
+          caps: "Excessive caps",
           raids: "Raids",
         }[rule]))
         .filter(Boolean);
